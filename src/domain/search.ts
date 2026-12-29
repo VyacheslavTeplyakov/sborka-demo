@@ -175,19 +175,29 @@ export function searchGarage(
   };
 }
 
-export function findSimilarParts(data: GarageData, rawName: string): Part[] {
+export function findSimilarParts(
+  data: GarageData,
+  rawName: string,
+  rawSku = ''
+): Part[] {
   const qText = normalizeText(rawName);
-  if (qText.length < 2) return [];
+  const qCode = normalizeCode(rawSku);
+  if (qText.length < 2 && qCode.length < 3) return [];
   return data.parts.filter((part) => {
-    const pName = normalizeText(part.name);
-    if (pName.includes(qText) || qText.includes(pName)) return true;
-    if (
-      part.aliases?.some((a) => {
-        const na = normalizeText(a);
-        return na.includes(qText) || qText.includes(na);
-      })
-    ) {
+    if (qCode.length >= 3 && part.sku && normalizeCode(part.sku) === qCode) {
       return true;
+    }
+    if (qText.length >= 2) {
+      const pName = normalizeText(part.name);
+      if (pName.includes(qText) || qText.includes(pName)) return true;
+      if (
+        part.aliases?.some((a) => {
+          const na = normalizeText(a);
+          return na.includes(qText) || qText.includes(na);
+        })
+      ) {
+        return true;
+      }
     }
     return false;
   });

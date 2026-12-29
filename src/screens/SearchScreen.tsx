@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { History, MapPin, Plus, Search, X, XCircle } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { History, MapPin, Plus, ScanText, Search, X, XCircle } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import {
   ChipStrip,
@@ -11,6 +11,7 @@ import {
   SectionCaption,
 } from '@/components/common/Primitives';
 import { PartThumb, PlaceThumb } from '@/components/media/ItemIcons';
+import { SkuScannerSheet } from '@/components/sheets/SkuScannerSheet';
 import { useGarage } from '@/store/GarageContext';
 import { searchGarage } from '@/domain/search';
 import {
@@ -32,6 +33,7 @@ export function SearchScreen() {
   } = useGarage();
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const [scannerOpen, setScannerOpen] = useState(false);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -110,7 +112,17 @@ export function SearchScreen() {
           >
             <XCircle size={19} strokeWidth={1.85} />
           </button>
-        ) : null}
+        ) : (
+          <button
+            type="button"
+            onClick={() => setScannerOpen(true)}
+            aria-label="Сканировать артикул камерой"
+            title="Сканировать артикул"
+            className="text-ink p-1 -mr-1 active:opacity-70"
+          >
+            <ScanText size={20} strokeWidth={1.85} />
+          </button>
+        )}
       </div>
 
       {/* Scope chips */}
@@ -354,6 +366,12 @@ export function SearchScreen() {
       <p className="text-[14px] leading-[1.45] text-muted px-[3px] pt-[13px]">
         Можно искать по части названия, артикулу или коду коробки.
       </p>
+
+      <SkuScannerSheet
+        open={scannerOpen}
+        onOpenChange={setScannerOpen}
+        onApply={(scanned) => setSearchQuery(scanned)}
+      />
     </AppShell>
   );
 }

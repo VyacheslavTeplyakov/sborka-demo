@@ -4,8 +4,10 @@ import {
   CarFront,
   Check,
   Coins,
+  Hash,
   Layers,
   MapPin,
+  ScanText,
   SlidersHorizontal,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
@@ -19,6 +21,7 @@ import {
 } from '@/components/common/Primitives';
 import { PlacePickerSheet } from '@/components/sheets/PlacePickerSheet';
 import { AddLotSheet } from '@/components/sheets/AddLotSheet';
+import { SkuScannerSheet } from '@/components/sheets/SkuScannerSheet';
 import { useGarage } from '@/store/GarageContext';
 import type { Condition, NewPartPrefill } from '@/domain/types';
 import {
@@ -64,6 +67,7 @@ export function NewPartScreen({ prefill }: { prefill?: NewPartPrefill }) {
   const [projectPickerOpen, setProjectPickerOpen] = useState(false);
   const [categoryPickerOpen, setCategoryPickerOpen] = useState(false);
   const [moreFieldsOpen, setMoreFieldsOpen] = useState(false);
+  const [skuScannerOpen, setSkuScannerOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   // If user decides to add a lot to an existing similar part instead
@@ -88,8 +92,8 @@ export function NewPartScreen({ prefill }: { prefill?: NewPartPrefill }) {
     : null;
 
   const similarParts = useMemo(
-    () => findSimilarParts(state.data, name),
-    [state.data, name]
+    () => findSimilarParts(state.data, name, sku),
+    [state.data, name, sku]
   );
 
   const qtyNum = qtyRaw === '' ? 0 : parseInt(qtyRaw, 10);
@@ -404,6 +408,35 @@ export function NewPartScreen({ prefill }: { prefill?: NewPartPrefill }) {
           </div>
         </label>
 
+        {/* Part number (SKU) with camera OCR/barcode scan */}
+        <div className="sb-row">
+          <IconBox>
+            <Hash size={21} strokeWidth={1.85} />
+          </IconBox>
+          <div className="min-w-0 flex-1">
+            <input
+              type="text"
+              value={sku}
+              onChange={(e) => setSku(e.target.value)}
+              placeholder="Артикул"
+              aria-label="Артикул детали"
+              className="w-full bg-transparent text-[16px] font-bold tracking-[-0.2px] tabular-nums text-ink placeholder:text-muted/70 outline-none"
+            />
+            <div className="text-[13px] text-muted mt-[2px]">
+              Номер детали или скан с фото
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSkuScannerOpen(true)}
+            aria-label="Сканировать артикул камерой"
+            title="Сканировать артикул"
+            className="w-[44px] h-[44px] rounded-[11px] bg-field flex items-center justify-center text-ink shrink-0 active:scale-95 transition-transform"
+          >
+            <ScanText size={21} strokeWidth={1.85} />
+          </button>
+        </div>
+
         {/* More fields */}
         <button
           type="button"
@@ -418,7 +451,7 @@ export function NewPartScreen({ prefill }: { prefill?: NewPartPrefill }) {
               Другие поля
             </div>
             <div className="text-[14px] text-muted mt-[3px]">
-              Артикул, состояние, заметка
+              Состояние, заметка
             </div>
           </div>
           <RowChevron />
@@ -426,19 +459,6 @@ export function NewPartScreen({ prefill }: { prefill?: NewPartPrefill }) {
 
         {moreFieldsOpen ? (
           <div className="px-4 pb-4 pt-2 space-y-3 bg-paper/60 border-t border-line">
-            <div>
-              <label className="block text-[12px] font-bold uppercase tracking-[0.8px] text-muted mb-1">
-                Артикул
-              </label>
-              <input
-                type="text"
-                value={sku}
-                onChange={(e) => setSku(e.target.value)}
-                placeholder="Например, CL-042"
-                className="w-full h-[44px] rounded-[11px] bg-surface px-3 text-[16px] text-ink outline-none border border-line"
-              />
-            </div>
-
             <div>
               <span className="block text-[12px] font-bold uppercase tracking-[0.8px] text-muted mb-1">
                 Состояние
@@ -488,6 +508,15 @@ export function NewPartScreen({ prefill }: { prefill?: NewPartPrefill }) {
         allowUnplaced
         title="Куда положить?"
         onSelect={(id) => setPlaceId(id)}
+      />
+
+      <SkuScannerSheet
+        open={skuScannerOpen}
+        onOpenChange={setSkuScannerOpen}
+        onApply={(scanned) => {
+          setSku(scanned);
+          showToast(`Артикул распознан: ${scanned}`);
+        }}
       />
 
       {existingLotTarget ? (
