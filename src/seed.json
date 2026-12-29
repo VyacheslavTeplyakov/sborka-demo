@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "currency": "RUB",
+  "projects": [
+    {"id":"e30","name":"BMW E30 325i","year":1987,"photo":"bmw"},
+    {"id":"delta","name":"Lancia Delta HF","year":1992,"photo":"lancia"}
+  ],
+  "categories": [
+    {"id":"body","projectId":"e30","parentId":null,"name":"Кузов"},
+    {"id":"doors","projectId":"e30","parentId":"body","name":"Двери"},
+    {"id":"left","projectId":"e30","parentId":"doors","name":"Левая передняя дверь"},
+    {"id":"trim","projectId":"e30","parentId":"left","name":"Обшивка"},
+    {"id":"lights","projectId":"e30","parentId":null,"name":"Оптика"},
+    {"id":"engine","projectId":"e30","parentId":null,"name":"Двигатель"},
+    {"id":"cabin","projectId":"delta","parentId":null,"name":"Салон"},
+    {"id":"brakes","projectId":"delta","parentId":null,"name":"Тормоза"}
+  ],
+  "places": [
+    {"id":"g1","name":"Гараж 1","parentId":null},
+    {"id":"ra","name":"Стеллаж A","parentId":"g1"},
+    {"id":"rb","name":"Стеллаж B","parentId":"g1"},
+    {"id":"a12","name":"Коробка A-12","code":"A-12","parentId":"ra","photo":"box"},
+    {"id":"b03","name":"Коробка B-03","code":"B-03","parentId":"rb"}
+  ],
+  "parts": [
+    {"id":"clip","name":"Пистон обшивки","sku":"CL-042","aliases":["клипса","пистон дверной карты"],"photo":"clip"},
+    {"id":"panel","name":"Дверная карта"},
+    {"id":"handle","name":"Ручка двери"},
+    {"id":"seal","name":"Уплотнитель двери"},
+    {"id":"lamp","name":"Задний фонарь","note":"Правый"},
+    {"id":"oil","name":"Масляный фильтр"},
+    {"id":"knob","name":"Ручка КПП"},
+    {"id":"pad","name":"Комплект колодок"},
+    {"id":"relay","name":"Реле поворотов"}
+  ],
+  "needs": [
+    {"id":"n1","categoryId":"trim","partId":"clip","qty":12},
+    {"id":"n2","categoryId":"trim","partId":"panel","qty":1},
+    {"id":"n3","categoryId":"trim","partId":"handle","qty":1},
+    {"id":"n4","categoryId":"left","partId":"seal","qty":1},
+    {"id":"n5","categoryId":"lights","partId":"lamp","qty":1},
+    {"id":"n6","categoryId":"engine","partId":"oil","qty":1},
+    {"id":"n7","categoryId":"cabin","partId":"knob","qty":1},
+    {"id":"n8","categoryId":"brakes","partId":"pad","qty":1}
+  ],
+  "lots": [
+    {"id":"l1","partId":"clip","costProjectId":"e30","qty":6,"priceKop":7500,"condition":"new"},
+    {"id":"l2","partId":"clip","costProjectId":"e30","qty":2,"priceKop":10000,"condition":"new"},
+    {"id":"l3","partId":"panel","costProjectId":"e30","qty":1,"priceKop":900000,"condition":"used"},
+    {"id":"l4","partId":"handle","costProjectId":"e30","qty":1,"priceKop":150000,"condition":"used"},
+    {"id":"l5","partId":"lamp","costProjectId":"e30","qty":1,"priceKop":750000,"condition":"used"},
+    {"id":"l6","partId":"lamp","costProjectId":"e30","qty":1,"priceKop":450000,"condition":"used"},
+    {"id":"l7","partId":"oil","costProjectId":"e30","qty":1,"priceKop":100000,"condition":"new"},
+    {"id":"l8","partId":"knob","costProjectId":"delta","qty":1,"priceKop":310000,"condition":"used"},
+    {"id":"l9","partId":"pad","costProjectId":"delta","qty":1,"priceKop":680000,"condition":"new"},
+    {"id":"l10","partId":"relay","costProjectId":null,"qty":1,"priceKop":null,"condition":"unchecked"}
+  ],
+  "stock": [
+    {"id":"s1","lotId":"l1","needId":"n1","qty":6,"placeId":"a12","status":"stored"},
+    {"id":"s2","lotId":"l2","needId":"n1","qty":2,"placeId":"b03","status":"stored"},
+    {"id":"s3","lotId":"l3","needId":"n2","qty":1,"placeId":null,"status":"installed"},
+    {"id":"s4","lotId":"l4","needId":"n3","qty":1,"placeId":"a12","status":"stored"},
+    {"id":"s5","lotId":"l5","needId":"n5","qty":1,"placeId":null,"status":"installed"},
+    {"id":"s6","lotId":"l6","needId":"n5","qty":1,"placeId":"b03","status":"stored","askingKop":550000},
+    {"id":"s7","lotId":"l7","needId":"n6","qty":1,"placeId":"b03","status":"stored"},
+    {"id":"s8","lotId":"l8","needId":"n7","qty":1,"placeId":"b03","status":"stored"},
+    {"id":"s9","lotId":"l9","needId":"n8","qty":1,"placeId":null,"status":"installed"},
+    {"id":"s10","lotId":"l10","needId":null,"qty":1,"placeId":null,"status":"stored"}
+  ],
+  "events":[]
+}

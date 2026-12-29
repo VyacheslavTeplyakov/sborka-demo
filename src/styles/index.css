@@ -1,0 +1,178 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #1c1e20;
+  --muted: #62676a;
+  --line: #e4e4df;
+  --field: #eaeae5;
+  --accent: #ff632d;
+  --hot: #b0350a;
+  --warm: #ffeadf;
+  --good: #176446;
+  --mint: #e1f3ea;
+  --pad: 20px;
+  --r: 16px;
+  --hit: 44px;
+  --bar: 76px;
+  --backdrop: #e6e7e3;
+}
+
+.dark {
+  --paper: #17191b;
+  --surface: #25282a;
+  --ink: #faf9f6;
+  --muted: #b3b8bb;
+  --line: #3a3f41;
+  --field: #313538;
+  --hot: #ff9b72;
+  --warm: #452d24;
+  --good: #87deb6;
+  --mint: #193d32;
+  --backdrop: #0d0e0f;
+}
+
+@media (max-width: 374px) {
+  :root {
+    --pad: 16px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--backdrop);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sprite crop helper matching boards.css (photos.png is 2x2 grid of 3:2 frames) */
+.sprite-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--field);
+}
+
+.sprite-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  min-height: 100%;
+  aspect-ratio: 3 / 2;
+  background-image: url('../assets/photos.png');
+  background-size: 202% 202%;
+  background-repeat: no-repeat;
+}
+
+.sprite-thumb .sprite-img {
+  width: auto;
+  height: 100%;
+  min-width: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+.sprite-bmw {
+  background-position: 0% 0%;
+}
+.sprite-lancia {
+  background-position: 100% 0%;
+}
+.sprite-clip {
+  background-position: 0% 100%;
+}
+.sprite-box {
+  background-position: 100% 100%;
+}
+
+/* Custom hairline dividers inside .sb-panel */
+.sb-panel {
+  background: var(--surface);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.sb-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 14px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+
+.sb-row-interactive {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.sb-row-interactive:active {
+  background-color: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.sb-panel > .sb-row + .sb-row::before {
+  content: '';
+  position: absolute;
+  height: 1px;
+  left: 14px;
+  right: 0;
+  top: 0;
+  background: var(--line);
+}
+
+/* Hide scrollbars cleanly inside horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(28px);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
