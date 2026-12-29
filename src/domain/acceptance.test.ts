@@ -14,10 +14,16 @@ import { addLot, createPart, moveStock, validateMoveStock } from '@/domain/opera
 import { formatRub } from '@/domain/format';
 
 describe('Приёмка макета М0 (T01–T10)', () => {
-  it('T01: Открыть гараж и BMW', () => {
+  it('T01: Открыть гараж, W124 500E и BMW', () => {
     const data = createInitialGarageData();
-    expect(data.projects).toHaveLength(2);
+    expect(data.projects).toHaveLength(3);
     expect(getAllUnassignedParts(data)).toHaveLength(1);
+
+    const w124 = getProjectStats(data, 'w124');
+    expect(w124.positionsCount).toBe(5);
+    expect(w124.toBuyCount).toBe(2);
+    expect(w124.forSaleCount).toBe(1);
+    expect(w124.spentKop).toBe(14950000);
 
     const bmw = getProjectStats(data, 'e30');
     expect(bmw.positionsCount).toBe(6);
@@ -240,8 +246,10 @@ describe('Приёмка макета М0 (T01–T10)', () => {
     expect(delta.completedCount).toBe(2);
   });
 
-  it('T10: Сброс демо возвращает исходные 9 позиций без добавленных строк', () => {
+  it('T10: Сброс демо возвращает исходные позиции без добавленных строк', () => {
     const data = createInitialGarageData();
+    const initialParts = data.parts.length;
+    const initialStock = data.stock.length;
     const modified = createPart(data, {
       name: 'Молдинг двери',
       qty: 1,
@@ -251,10 +259,10 @@ describe('Приёмка макета М0 (T01–T10)', () => {
       priceKop: null,
       condition: 'new',
     }).data;
-    expect(modified.parts).toHaveLength(10);
+    expect(modified.parts).toHaveLength(initialParts + 1);
 
     const reset = createInitialGarageData();
-    expect(reset.parts).toHaveLength(9);
-    expect(reset.stock).toHaveLength(10);
+    expect(reset.parts).toHaveLength(initialParts);
+    expect(reset.stock).toHaveLength(initialStock);
   });
 });

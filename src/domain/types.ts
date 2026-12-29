@@ -1,4 +1,4 @@
-export type PhotoKey = 'bmw' | 'lancia' | 'clip' | 'box';
+export type PhotoKey = 'bmw' | 'lancia' | 'clip' | 'box' | 'w124';
 
 export type Condition =
   | 'new'

@@ -2,10 +2,14 @@
   "schemaVersion": 1,
   "currency": "RUB",
   "projects": [
+    {"id":"w124","name":"Mercedes W124 500E","year":1992,"photo":"w124"},
     {"id":"e30","name":"BMW E30 325i","year":1987,"photo":"bmw"},
     {"id":"delta","name":"Lancia Delta HF","year":1992,"photo":"lancia"}
   ],
   "categories": [
+    {"id":"w124_engine","projectId":"w124","parentId":null,"name":"Двигатель M119"},
+    {"id":"w124_body","projectId":"w124","parentId":null,"name":"Кузов и оптика"},
+    {"id":"w124_susp","projectId":"w124","parentId":null,"name":"Подвеска"},
     {"id":"body","projectId":"e30","parentId":null,"name":"Кузов"},
     {"id":"doors","projectId":"e30","parentId":"body","name":"Двери"},
     {"id":"left","projectId":"e30","parentId":"doors","name":"Левая передняя дверь"},
@@ -19,10 +23,17 @@
     {"id":"g1","name":"Гараж 1","parentId":null},
     {"id":"ra","name":"Стеллаж A","parentId":"g1"},
     {"id":"rb","name":"Стеллаж B","parentId":"g1"},
+    {"id":"rc","name":"Стеллаж C","parentId":"g1"},
     {"id":"a12","name":"Коробка A-12","code":"A-12","parentId":"ra","photo":"box"},
-    {"id":"b03","name":"Коробка B-03","code":"B-03","parentId":"rb"}
+    {"id":"b03","name":"Коробка B-03","code":"B-03","parentId":"rb"},
+    {"id":"c01","name":"Коробка C-01","code":"C-01","parentId":"rc"}
   ],
   "parts": [
+    {"id":"w124_harness","name":"Моторная коса M119","sku":"A1244405632","aliases":["проводка двигателя","жгут проводов","коса 500е","волчок"]},
+    {"id":"w124_cap","name":"Крышка трамблёра Bosch","sku":"1235522430","aliases":["крышка распределителя","трамблер m119","зажигание 500е"]},
+    {"id":"w124_fender","name":"Переднее крыло 500E","sku":"A1248804718","note":"Левое, широкое","aliases":["крыло волчок","широкое крыло","крыло w124"]},
+    {"id":"w124_lens","name":"Стекло фары Bosch 500E","sku":"A1248204766","note":"С противотуманкой","aliases":["стекло фары","оптика волчок","фара 500е"]},
+    {"id":"w124_sphere","name":"Гидросфера подвески","sku":"A1243200415","aliases":["груша","яйца","гидроаккумулятор","подкачка"]},
     {"id":"clip","name":"Пистон обшивки","sku":"CL-042","aliases":["клипса","пистон дверной карты"],"photo":"clip"},
     {"id":"panel","name":"Дверная карта"},
     {"id":"handle","name":"Ручка двери"},
@@ -34,6 +45,11 @@
     {"id":"relay","name":"Реле поворотов"}
   ],
   "needs": [
+    {"id":"n9","categoryId":"w124_engine","partId":"w124_harness","qty":1},
+    {"id":"n10","categoryId":"w124_engine","partId":"w124_cap","qty":2},
+    {"id":"n11","categoryId":"w124_body","partId":"w124_fender","qty":1},
+    {"id":"n12","categoryId":"w124_body","partId":"w124_lens","qty":2},
+    {"id":"n13","categoryId":"w124_susp","partId":"w124_sphere","qty":2},
     {"id":"n1","categoryId":"trim","partId":"clip","qty":12},
     {"id":"n2","categoryId":"trim","partId":"panel","qty":1},
     {"id":"n3","categoryId":"trim","partId":"handle","qty":1},
@@ -44,6 +60,11 @@
     {"id":"n8","categoryId":"brakes","partId":"pad","qty":1}
   ],
   "lots": [
+    {"id":"l11","partId":"w124_cap","costProjectId":"w124","qty":2,"priceKop":950000,"condition":"new"},
+    {"id":"l12","partId":"w124_fender","costProjectId":"w124","qty":1,"priceKop":8500000,"condition":"used"},
+    {"id":"l13","partId":"w124_lens","costProjectId":"w124","qty":1,"priceKop":1450000,"condition":"new"},
+    {"id":"l14","partId":"w124_sphere","costProjectId":"w124","qty":2,"priceKop":1100000,"condition":"new"},
+    {"id":"l15","partId":"w124_lens","costProjectId":"w124","qty":1,"priceKop":900000,"condition":"used"},
     {"id":"l1","partId":"clip","costProjectId":"e30","qty":6,"priceKop":7500,"condition":"new"},
     {"id":"l2","partId":"clip","costProjectId":"e30","qty":2,"priceKop":10000,"condition":"new"},
     {"id":"l3","partId":"panel","costProjectId":"e30","qty":1,"priceKop":900000,"condition":"used"},
@@ -56,6 +77,11 @@
     {"id":"l10","partId":"relay","costProjectId":null,"qty":1,"priceKop":null,"condition":"unchecked"}
   ],
   "stock": [
+    {"id":"s11","lotId":"l11","needId":"n10","qty":2,"placeId":"c01","status":"stored"},
+    {"id":"s12","lotId":"l12","needId":"n11","qty":1,"placeId":null,"status":"installed"},
+    {"id":"s13","lotId":"l13","needId":"n12","qty":1,"placeId":"c01","status":"stored"},
+    {"id":"s14","lotId":"l14","needId":"n13","qty":2,"placeId":null,"status":"installed"},
+    {"id":"s15","lotId":"l15","needId":"n12","qty":1,"placeId":"c01","status":"stored","askingKop":1200000},
     {"id":"s1","lotId":"l1","needId":"n1","qty":6,"placeId":"a12","status":"stored"},
     {"id":"s2","lotId":"l2","needId":"n1","qty":2,"placeId":"b03","status":"stored"},
     {"id":"s3","lotId":"l3","needId":"n2","qty":1,"placeId":null,"status":"installed"},
@@ -67,5 +93,5 @@
     {"id":"s9","lotId":"l9","needId":"n8","qty":1,"placeId":null,"status":"installed"},
     {"id":"s10","lotId":"l10","needId":null,"qty":1,"placeId":null,"status":"stored"}
   ],
-  "events":[]
+  "events": []
 }

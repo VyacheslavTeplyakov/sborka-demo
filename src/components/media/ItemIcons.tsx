@@ -1,8 +1,10 @@
 import {
   Box,
+  Cable,
   CarFront,
   Cog,
   Disc,
+  Gauge,
   GripHorizontal,
   Layers,
   Lightbulb,
@@ -12,6 +14,7 @@ import {
   SlidersHorizontal,
   Spline,
   Warehouse,
+  Zap,
 } from 'lucide-react';
 import type { Category, Part, Place } from '@/domain/types';
 import { SpritePhoto } from './SpritePhoto';
@@ -38,7 +41,10 @@ export function CategoryIcon({
   if (id === 'cabin' || name.includes('салон')) {
     return <SlidersHorizontal size={size} strokeWidth={1.85} />;
   }
-  if (id === 'body' || name.includes('кузов')) {
+  if (id.includes('susp') || name.includes('подвеск')) {
+    return <Gauge size={size} strokeWidth={1.85} />;
+  }
+  if (id === 'body' || id.includes('body') || name.includes('кузов')) {
     return <CarFront size={size} strokeWidth={1.85} />;
   }
   return <Layers size={size} strokeWidth={1.85} />;
@@ -56,6 +62,18 @@ export function PartIcon({ part, size = 22 }: { part: Part; size?: number }) {
   }
   if (id === 'seal' || name.includes('уплотнител')) {
     return <Spline size={size} strokeWidth={1.85} />;
+  }
+  if (id === 'w124_harness' || name.includes('коса') || name.includes('проводк')) {
+    return <Cable size={size} strokeWidth={1.85} />;
+  }
+  if (id === 'w124_cap' || name.includes('трамбл')) {
+    return <Zap size={size} strokeWidth={1.85} />;
+  }
+  if (id === 'w124_fender' || name.includes('крыло')) {
+    return <CarFront size={size} strokeWidth={1.85} />;
+  }
+  if (id === 'w124_sphere' || name.includes('гидросфер')) {
+    return <Gauge size={size} strokeWidth={1.85} />;
   }
   if (id === 'lamp' || name.includes('фонар') || name.includes('фар')) {
     return <Lightbulb size={size} strokeWidth={1.85} />;

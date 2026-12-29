@@ -7,7 +7,7 @@ export const INITIAL_RECENT_SEARCHES = [
   'Уплотнитель',
 ];
 
-export const INITIAL_RECENT_PLACE_IDS = ['a12', 'b03'];
+export const INITIAL_RECENT_PLACE_IDS = ['a12', 'b03', 'c01'];
 
 export function createInitialGarageData(): GarageData {
   return structuredClone(rawSeed) as GarageData;

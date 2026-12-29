@@ -129,7 +129,7 @@ export function SettingsSheet({
           <AlertDialogTitle>Сбросить демо-данные?</AlertDialogTitle>
           <AlertDialogDescription>
             Все добавленные партии, перемещения и новые детали будут удалены.
-            Откроется исходный гараж с 9 позициями.
+            Откроется исходный гараж с начальными данными.
           </AlertDialogDescription>
           <div className="mt-5 flex gap-2.5">
             <AlertDialogCancel className="flex-1 h-[46px] rounded-[13px] bg-field text-ink font-semibold text-[15px]">

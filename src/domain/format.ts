@@ -72,6 +72,7 @@ export function conditionLabel(condition: Condition): string {
 }
 
 export function shortProjectName(project: Project): string {
+  if (project.id === 'w124') return 'W124 500E';
   if (project.id === 'e30') return 'BMW E30';
   if (project.id === 'delta') return 'Lancia Delta';
   const words = project.name.trim().split(/\s+/);
@@ -79,6 +80,7 @@ export function shortProjectName(project: Project): string {
 }
 
 export function chipProjectName(project: Project): string {
+  if (project.id === 'w124') return 'W124 500E';
   if (project.id === 'e30') return 'BMW E30';
   if (project.id === 'delta') return 'Lancia';
   return project.name.trim().split(/\s+/)[0] ?? project.name;
