@@ -77,7 +77,7 @@ export function GarageScreen() {
               ) : null}
               <div className="sb-row min-h-[74px] px-[14px] py-[12px]">
                 <div className="min-w-0 flex-1">
-                  <div className="text-[18px] font-bold tracking-[-0.7px] leading-[1.2] truncate">
+                  <div className="text-[18px] font-bold tracking-[-0.7px] leading-[1.2]">
                     {project.name}
                   </div>
                   <div className="text-[14px] text-muted mt-[3px]">

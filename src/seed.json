@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "currency": "RUB",
   "projects": [
-    {"id":"w124","name":"Mercedes W124 500E","year":1992,"photo":"w124"},
+    {"id":"w124","name":"MB W124 500E","year":1992,"photo":"w124"},
     {"id":"e30","name":"BMW E30 325i","year":1987,"photo":"bmw"},
     {"id":"delta","name":"Lancia Delta HF","year":1992,"photo":"lancia"}
   ],
